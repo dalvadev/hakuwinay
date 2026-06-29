@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "kpi_pobreza",
+  "position": {
+    "x": 46.040062878017324,
+    "y": 0,
+    "z": 1000,
+    "height": 75.171288743882542,
+    "width": 213.92731069457648
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Proyectos"
+                    }
+                  },
+                  "Property": "Pobreza Promedio Distritos Intervenidos"
+                }
+              },
+              "queryRef": "Fact_Proyectos.Pobreza Promedio Distritos Intervenidos",
+              "nativeQueryRef": "Pobreza Promedio Distritos Intervenidos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Proyectos"
+                  }
+                },
+                "Property": "Pobreza Promedio Distritos Intervenidos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {}
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "faebeffeebd346aab710",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "89c97dc06aab780f0880",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Proyectos"
+              }
+            },
+            "Property": "Pobreza Promedio Distritos Intervenidos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

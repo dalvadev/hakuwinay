@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "kpi_inv",
+  "position": {
+    "x": 892.6590538336053,
+    "y": 111.71288743882545,
+    "z": 3000,
+    "height": 76.215334420880922,
+    "width": 192.10440456769985,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Proyectos"
+                    }
+                  },
+                  "Property": "Inversion Promedio por Hogar"
+                }
+              },
+              "queryRef": "Fact_Proyectos.Inversion Promedio por Hogar",
+              "nativeQueryRef": "Inversion Promedio por Hogar"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Proyectos"
+                  }
+                },
+                "Property": "Inversion Promedio por Hogar"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {}
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2903691524e130a5602e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Proyectos"
+              }
+            },
+            "Property": "Inversion Promedio por Hogar"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

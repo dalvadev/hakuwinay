@@ -1,0 +1,26 @@
+table Dim_UnidadTerritorial
+	lineageTag: 71d175dc-cd14-4d55-bba8-c6505f40d37f
+
+	column CodigoUT
+		dataType: string
+		lineageTag: bc029991-33bf-4fd0-93c8-5406fd7e86a5
+		summarizeBy: none
+		sourceColumn: CodigoUT
+
+	column UnidadTerritorial
+		dataType: string
+		lineageTag: bbca7464-4977-4e11-a380-b63d461e715d
+		summarizeBy: none
+		sourceColumn: UnidadTerritorial
+
+	partition Dim_UnidadTerritorial = m
+		mode: import
+		source =
+				let
+				    Base = Table.SelectColumns(Fact_Proyectos, {"CodigoUT", "UnidadTerritorial"}),
+				    Distintos = Table.Sort(Table.Distinct(Base, {"CodigoUT"}), {{"UnidadTerritorial", Order.Ascending}})
+				in
+				    Distintos
+
+	annotation PBI_ResultType = Table
+

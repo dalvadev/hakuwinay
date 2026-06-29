@@ -1,0 +1,138 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom6684984631267356.json",
+      "reportVersionAtImport": {
+        "visual": "2.10.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "background-dashboard.png",
+          "path": "background-dashboard.png",
+          "type": "Image"
+        },
+        {
+          "name": "Custom6684984631267356.json",
+          "path": "Custom6684984631267356.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "foncodes-logo.png",
+          "path": "foncodes-logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-coverage.png",
+          "path": "icon-coverage.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-districts.png",
+          "path": "icon-districts.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-households.png",
+          "path": "icon-households.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-money.png",
+          "path": "icon-money.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-priority.png",
+          "path": "icon-priority.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon-projects.png",
+          "path": "icon-projects.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo-posgrado7040912215638719.png",
+          "path": "logo-posgrado7040912215638719.png",
+          "type": "Image"
+        },
+        {
+          "name": "midis-logo.png",
+          "path": "midis-logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "unheval.png",
+          "path": "unheval.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

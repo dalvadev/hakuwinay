@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "bar_hco_dist",
+  "position": {
+    "x": 219.24959216965743,
+    "y": 218.20554649265907,
+    "z": 4000,
+    "height": 454.15986949429038,
+    "width": 420.75040783034262,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Ubigeo"
+                    }
+                  },
+                  "Property": "Distrito"
+                }
+              },
+              "queryRef": "Dim_Ubigeo.Distrito",
+              "nativeQueryRef": "Distrito",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Proyectos"
+                    }
+                  },
+                  "Property": "Total Hogares Beneficiados"
+                }
+              },
+              "queryRef": "Fact_Proyectos.Total Hogares Beneficiados",
+              "nativeQueryRef": "Total Hogares Beneficiados"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Proyectos"
+                  }
+                },
+                "Property": "Total Hogares Beneficiados"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0a5103631e9aa4dc2df7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Ubigeo"
+              }
+            },
+            "Property": "Distrito"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "546569e28c1066140ef8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Proyectos"
+              }
+            },
+            "Property": "Total Hogares Beneficiados"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

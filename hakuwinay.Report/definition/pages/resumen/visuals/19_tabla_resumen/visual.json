@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "tabla_resumen",
+  "position": {
+    "x": 212.98531810766721,
+    "y": 480.2610114192496,
+    "z": 4000,
+    "height": 187.92822185970638,
+    "width": 405.08972267536706,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Ubigeo"
+                    }
+                  },
+                  "Property": "Departamento"
+                }
+              },
+              "queryRef": "Dim_Ubigeo.Departamento",
+              "nativeQueryRef": "Departamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Proyectos"
+                    }
+                  },
+                  "Property": "Total Hogares Beneficiados"
+                }
+              },
+              "queryRef": "Fact_Proyectos.Total Hogares Beneficiados",
+              "nativeQueryRef": "Total Hogares Beneficiados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Proyectos"
+                    }
+                  },
+                  "Property": "Total Proyectos"
+                }
+              },
+              "queryRef": "Fact_Proyectos.Total Proyectos",
+              "nativeQueryRef": "Total Proyectos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

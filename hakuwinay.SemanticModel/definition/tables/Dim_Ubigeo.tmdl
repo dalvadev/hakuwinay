@@ -1,0 +1,148 @@
+table Dim_Ubigeo
+	lineageTag: 324d5bd2-bc53-4302-921b-1a9eed4d1352
+
+	column Ubigeo
+		dataType: string
+		lineageTag: a92c2ede-58ee-4fee-89a9-c3b2919cf34a
+		summarizeBy: none
+		sourceColumn: Ubigeo
+
+	column UbigeoReniec
+		dataType: string
+		lineageTag: cebef9a2-a9d4-4a6f-bd6f-d772f1cbc2d2
+		summarizeBy: none
+		sourceColumn: UbigeoReniec
+
+	column Departamento
+		dataType: string
+		lineageTag: ba612bf1-c696-4076-9484-c28a527579c9
+		summarizeBy: none
+		sourceColumn: Departamento
+
+	column Provincia
+		dataType: string
+		lineageTag: 2bedccdc-f5eb-4bdf-9370-638460f56cfb
+		summarizeBy: none
+		sourceColumn: Provincia
+
+	column Distrito
+		dataType: string
+		lineageTag: db31a020-ba7c-4a79-b0a2-f907f97fe1bc
+		summarizeBy: none
+		sourceColumn: Distrito
+
+	column RegionNatural
+		dataType: string
+		lineageTag: dc2c3113-239d-4a27-a2b4-ead2705bf9a0
+		summarizeBy: none
+		sourceColumn: RegionNatural
+
+	column MacrorregionINEI
+		dataType: string
+		lineageTag: 6e739e6f-8947-4403-80c0-11be429ab375
+		summarizeBy: none
+		sourceColumn: MacrorregionINEI
+
+	column Latitud
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 0929d32f-ca4c-4e2d-8131-df3c075f1400
+		summarizeBy: average
+		sourceColumn: Latitud
+
+	column Longitud
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 0958f2fb-9745-4b9e-9bbd-a785cd03adad
+		summarizeBy: average
+		sourceColumn: Longitud
+
+	column IndiceVulnerabilidadAlimentaria
+		dataType: double
+		formatString: 0.000
+		lineageTag: f26e5e37-f929-48f9-b3c0-71bd40a1b2ca
+		summarizeBy: average
+		sourceColumn: IndiceVulnerabilidadAlimentaria
+
+	column IDH2019
+		dataType: double
+		formatString: 0.000
+		lineageTag: af2db51b-2a6a-425b-8b43-e6f7562df376
+		summarizeBy: average
+		sourceColumn: IDH2019
+
+	column PobrezaTotal
+		dataType: double
+		formatString: 0.00
+		lineageTag: 26f14a65-c6d8-412e-8f57-6c1f0fd0f405
+		summarizeBy: average
+		sourceColumn: PobrezaTotal
+
+	column PobrezaExtrema
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7c522f1c-3432-41b0-9f65-6a4d7eb21c48
+		summarizeBy: average
+		sourceColumn: PobrezaExtrema
+
+	column PrioridadSocial
+		dataType: string
+		lineageTag: c89dadde-f2ab-44f8-a177-16a79ff90e81
+		summarizeBy: none
+		sourceColumn: PrioridadSocial
+
+	partition Dim_Ubigeo = m
+		mode: import
+		source =
+				let
+				    Ruta = "E:\ARCHIVOS DENIS\Maestria Gerencia pública\analisis-de-datos\TAREA10\haku-winay\dataset\ubigeo_distrito.csv",
+				    Origen = Csv.Document(File.Contents(Ruta), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Seleccion = Table.SelectColumns(Encabezados, {"inei", "reniec", "departamento", "provincia", "distrito", "region", "macroregion_inei", "latitude", "longitude", "indice_vulnerabilidad_alimentaria", "idh_2019", "pct_pobreza_total", "pct_pobreza_extrema"}),
+				    Renombrados = Table.RenameColumns(
+				        Seleccion,
+				        {
+				            {"inei", "Ubigeo"},
+				            {"reniec", "UbigeoReniec"},
+				            {"departamento", "Departamento"},
+				            {"provincia", "Provincia"},
+				            {"distrito", "Distrito"},
+				            {"region", "RegionNatural"},
+				            {"macroregion_inei", "MacrorregionINEI"},
+				            {"latitude", "Latitud"},
+				            {"longitude", "Longitud"},
+				            {"indice_vulnerabilidad_alimentaria", "IndiceVulnerabilidadAlimentaria"},
+				            {"idh_2019", "IDH2019"},
+				            {"pct_pobreza_total", "PobrezaTotal"},
+				            {"pct_pobreza_extrema", "PobrezaExtrema"}
+				        }
+				    ),
+				    TextoLimpio = Table.TransformColumns(
+				        Renombrados,
+				        {
+				            {"Ubigeo", each Text.PadStart(Text.Trim(Text.From(_)), 6, "0"), type text},
+				            {"UbigeoReniec", each Text.PadStart(Text.Trim(Text.From(_)), 6, "0"), type text},
+				            {"Departamento", each Text.Upper(Text.Trim(Text.Clean(Text.From(_)))), type text},
+				            {"Provincia", each Text.Upper(Text.Trim(Text.Clean(Text.From(_)))), type text},
+				            {"Distrito", each Text.Upper(Text.Trim(Text.Clean(Text.From(_)))), type text},
+				            {"RegionNatural", each Text.Upper(Text.Trim(Text.Clean(Text.From(_)))), type text},
+				            {"MacrorregionINEI", each Text.Upper(Text.Trim(Text.Clean(Text.From(_)))), type text}
+				        }
+				    ),
+				    Numericos = Table.TransformColumns(
+				        TextoLimpio,
+				        {
+				            {"Latitud", each try Number.FromText(_, "en-US") otherwise null, type number},
+				            {"Longitud", each try Number.FromText(_, "en-US") otherwise null, type number},
+				            {"IndiceVulnerabilidadAlimentaria", each try Number.FromText(_, "en-US") otherwise null, type number},
+				            {"IDH2019", each try Number.FromText(_, "en-US") otherwise null, type number},
+				            {"PobrezaTotal", each try Number.FromText(_, "en-US") otherwise null, type number},
+				            {"PobrezaExtrema", each try Number.FromText(_, "en-US") otherwise null, type number}
+				        }
+				    ),
+				    ConPrioridad = Table.AddColumn(Numericos, "PrioridadSocial", each if [PobrezaTotal] = null then "SIN DATO" else if [PobrezaTotal] >= 40 or [PobrezaExtrema] >= 15 then "ALTA" else if [PobrezaTotal] >= 25 then "MEDIA" else "BAJA", type text)
+				in
+				    ConPrioridad
+
+	annotation PBI_ResultType = Table
+

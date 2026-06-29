@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "kpi_cobertura",
+  "position": {
+    "x": 49.166056136403334,
+    "y": 0,
+    "z": 3000,
+    "height": 78.303425774877653,
+    "width": 165.90735332526063
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Proyectos"
+                    }
+                  },
+                  "Property": "Cobertura Distrital %"
+                }
+              },
+              "queryRef": "Fact_Proyectos.Cobertura Distrital %",
+              "nativeQueryRef": "Cobertura Distrital %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Proyectos"
+                  }
+                },
+                "Property": "Cobertura Distrital %"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {}
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "f96a49b12b89a18037d9",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6fe0315c1d0d95ba082f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Proyectos"
+              }
+            },
+            "Property": "Cobertura Distrital %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

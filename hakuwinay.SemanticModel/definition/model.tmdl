@@ -1,0 +1,27 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Fact_Proyectos","Dim_Ubigeo","Dim_Periodo","Dim_Proyecto","Dim_Etapa","Dim_UnidadTerritorial"]
+
+ref table Fact_Proyectos
+ref table Dim_Ubigeo
+ref table Dim_Periodo
+ref table Dim_Proyecto
+ref table Dim_Etapa
+ref table Dim_UnidadTerritorial
+ref table DateTableTemplate_3fe993a4-4618-4985-9330-270a496d3517
+ref table LocalDateTable_9814f7fa-45a1-4dc6-98dc-1e9e9618fcfc
+ref table LocalDateTable_89aa45fc-7d97-4e79-8fe0-52c046de3522
+ref table LocalDateTable_d60b364a-5857-4b0d-bc73-bc2d71c9f321
+
+ref cultureInfo es-PE
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "hakuwinay"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2a8d4566-3e2b-4571-a482-574e10bcfadc"
+  }
+}

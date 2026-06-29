@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "hakuwinay"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0298e0aa-cf58-4b59-8b33-c68889d34546"
+  }
+}

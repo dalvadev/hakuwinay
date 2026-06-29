@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.14483388199426,
+            "y": 566.02329060351019
+          },
+          "nodeIndex": "Dim_Etapa",
+          "nodeLineageTag": "e8b16153-4f6e-4868-b874-955008042b82",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 618.44339491667222,
+            "y": 14.624833221413269
+          },
+          "nodeIndex": "Dim_Periodo",
+          "nodeLineageTag": "bf22a766-d0ed-4ec0-bf98-95bf3d26af07",
+          "size": {
+            "height": 205,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 177.08940305443025
+          },
+          "nodeIndex": "Dim_Proyecto",
+          "nodeLineageTag": "9e621062-06c5-49b6-881d-d58603f7077f",
+          "size": {
+            "height": 273,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 618.41948083357443,
+            "y": 381.30697936379323
+          },
+          "nodeIndex": "Dim_Ubigeo",
+          "nodeLineageTag": "324d5bd2-bc53-4302-921b-1a9eed4d1352",
+          "size": {
+            "height": 254,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 314.16949982122935,
+            "y": 0
+          },
+          "nodeIndex": "Dim_UnidadTerritorial",
+          "nodeLineageTag": "71d175dc-cd14-4d55-bba8-c6505f40d37f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 334.23907617954882,
+            "y": 234.10422685004869
+          },
+          "nodeIndex": "Fact_Proyectos",
+          "nodeLineageTag": "d8b628e8-2386-48f8-8a3b-cebb47383b6c",
+          "size": {
+            "height": 261,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

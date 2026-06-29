@@ -1,0 +1,63 @@
+table Dim_Periodo
+	lineageTag: bf22a766-d0ed-4ec0-bf98-95bf3d26af07
+
+	column FechaCorte
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 76e18ff6-e14a-4f08-b77c-a399a33dafae
+		summarizeBy: none
+		sourceColumn: FechaCorte
+
+		variation Variación
+			isDefault
+			relationship: ac7d6bb9-2e88-420e-9f6e-54fef615f04a
+			defaultHierarchy: LocalDateTable_d60b364a-5857-4b0d-bc73-bc2d71c9f321.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: f35bbcbc-4207-42f8-ac27-0534b60192da
+		summarizeBy: sum
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: b58066dd-6cbb-4693-95a1-cba415689798
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodoCorte
+		dataType: string
+		lineageTag: c40ff519-9a2d-41f1-948e-056949b78ab5
+		summarizeBy: none
+		sourceColumn: PeriodoCorte
+
+	column OrdenPeriodo
+		dataType: int64
+		formatString: 0
+		lineageTag: ac53de05-1d5a-4f94-b5e5-58c8389a5637
+		summarizeBy: sum
+		sourceColumn: OrdenPeriodo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Periodo = m
+		mode: import
+		source =
+				let
+				    Periodos = Table.Distinct(Table.SelectColumns(Fact_Proyectos, {"FechaCorte", "AnioCorte", "TrimestreCorte", "PeriodoCorte"})),
+				    Renombrados = Table.RenameColumns(Periodos, {{"AnioCorte", "Anio"}, {"TrimestreCorte", "Trimestre"}}),
+				    ConOrden = Table.AddColumn(Renombrados, "OrdenPeriodo", each ([Anio] * 10) + [Trimestre], Int64.Type),
+				    Ordenado = Table.Sort(ConOrden, {{"OrdenPeriodo", Order.Ascending}})
+				in
+				    Ordenado
+
+	annotation PBI_ResultType = Table
+

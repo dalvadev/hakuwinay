@@ -1,0 +1,332 @@
+table Fact_Proyectos
+	lineageTag: d8b628e8-2386-48f8-8a3b-cebb47383b6c
+
+	measure 'Total Hogares Beneficiados' = SUM(Fact_Proyectos[Hogares])
+		formatString: #,0
+		lineageTag: 98c9fe3b-8463-46e7-b089-63537a5b9bb7
+
+	measure 'Total Proyectos' = DISTINCTCOUNT(Fact_Proyectos[CodigoProyecto])
+		formatString: #,0
+		lineageTag: 1d33cdbd-cbfa-490a-a170-079c970bc02d
+
+	measure 'Total Convenios' = DISTINCTCOUNT(Fact_Proyectos[Convenio])
+		formatString: #,0
+		lineageTag: 87d931ec-6df7-4501-aecd-4c53a895cd53
+
+	measure 'Monto Aprobado' = SUM(Fact_Proyectos[MontoAprobado])
+		formatString: #,0
+		lineageTag: f2f7fe76-3fb5-4734-aef3-a99e72871af2
+
+	measure 'Distritos Intervenidos' = DISTINCTCOUNT(Fact_Proyectos[UbigeoDistrito])
+		formatString: #,0
+		lineageTag: 99eceb2f-9128-4e01-8cbf-b703121ee681
+
+	measure 'Provincias Intervenidas' = DISTINCTCOUNT(Dim_Ubigeo[Provincia])
+		formatString: #,0
+		lineageTag: 145e785a-4e15-41cb-aff4-7de75087a79d
+
+	measure 'Departamentos Intervenidos' = DISTINCTCOUNT(Dim_Ubigeo[Departamento])
+		formatString: #,0
+		lineageTag: 7dc07af6-48b7-40da-bb8e-753890478b0e
+
+	measure 'Promedio Hogares por Proyecto' = DIVIDE([Total Hogares Beneficiados], [Total Proyectos])
+		formatString: #,0.0
+		lineageTag: 3a8f1860-c35a-4e74-a7f0-fe26a15cfdd5
+
+	measure 'Inversion Promedio por Hogar' = DIVIDE([Monto Aprobado], [Total Hogares Beneficiados])
+		formatString: #,0
+		lineageTag: 12956b07-ced7-4687-a9b5-3c5641fe23cd
+
+	measure 'Hogares Ultimo Corte' = CALCULATE([Total Hogares Beneficiados], Fact_Proyectos[EsUltimoCorte] = TRUE())
+		formatString: #,0
+		lineageTag: 683cd9fc-bce9-4c6e-bc25-89dab682c40f
+
+	measure 'Proyectos Ultimo Corte' = CALCULATE([Total Proyectos], Fact_Proyectos[EsUltimoCorte] = TRUE())
+		formatString: #,0
+		lineageTag: fb7ced3f-2a8f-4d6e-ad81-93d0b04ef00f
+
+	measure 'Hogares Huanuco' = CALCULATE([Total Hogares Beneficiados], Dim_Ubigeo[Departamento] = "HUANUCO")
+		formatString: #,0
+		lineageTag: e58e6f17-76cc-42a5-82eb-d1f22c50ace3
+
+	measure 'Participacion Hogares %' = DIVIDE([Total Hogares Beneficiados], CALCULATE([Total Hogares Beneficiados], ALL(Dim_Ubigeo[Departamento])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 14ad2ec3-2af7-4e66-bb12-268976ec45d5
+
+	measure 'Cobertura Distrital %' = DIVIDE([Distritos Intervenidos], DISTINCTCOUNT(Dim_Ubigeo[Ubigeo]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c1046013-0a83-4a1b-a82f-36f5724b9317
+
+	measure 'Pobreza Promedio Distritos Intervenidos' = AVERAGE(Dim_Ubigeo[PobrezaTotal])
+		formatString: 0.00
+		lineageTag: 40e1265c-11fc-4805-a9f7-59e41a4dfc73
+
+	measure 'Vulnerabilidad Alimentaria Promedio' = AVERAGE(Dim_Ubigeo[IndiceVulnerabilidadAlimentaria])
+		formatString: 0.000
+		lineageTag: 115a0755-ae57-4b50-871e-a6725593f87f
+
+	column ProyectoSnapshotKey
+		dataType: string
+		lineageTag: 309f1354-c2d0-47f8-b1e6-a890a91108f4
+		summarizeBy: none
+		sourceColumn: ProyectoSnapshotKey
+
+	column CodigoProyecto
+		dataType: string
+		lineageTag: 605a2af1-b999-4575-a954-c81adda5df72
+		summarizeBy: none
+		sourceColumn: CodigoProyecto
+
+	column Convenio
+		dataType: string
+		lineageTag: c28750f3-0009-43cc-8b03-b700681ed50b
+		summarizeBy: none
+		sourceColumn: Convenio
+
+	column NombreProyecto
+		dataType: string
+		lineageTag: 32d750b4-975d-4005-b22e-04b6cc421c41
+		summarizeBy: none
+		sourceColumn: NombreProyecto
+
+	column UbigeoTotal
+		dataType: string
+		lineageTag: 5ff29141-5693-43bf-a1e6-e97cad1a97b8
+		summarizeBy: none
+		sourceColumn: UbigeoTotal
+
+	column UbigeoDistrito
+		dataType: string
+		lineageTag: ebab8284-dba1-46e6-89e7-8bbefb51019d
+		summarizeBy: none
+		sourceColumn: UbigeoDistrito
+
+	column Departamento
+		dataType: string
+		lineageTag: 96c38d59-1a74-420d-96d2-b072368358a3
+		summarizeBy: none
+		sourceColumn: Departamento
+
+	column Provincia
+		dataType: string
+		lineageTag: 83aeb044-568c-4239-852c-8f71ba2f2411
+		summarizeBy: none
+		sourceColumn: Provincia
+
+	column Distrito
+		dataType: string
+		lineageTag: 7ded9d60-7fb1-46d2-9455-0940179730fb
+		summarizeBy: none
+		sourceColumn: Distrito
+
+	column CentroPoblado
+		dataType: string
+		lineageTag: 4a4b6cb8-03f1-492b-a3aa-2e61fb0af96f
+		summarizeBy: none
+		sourceColumn: CentroPoblado
+
+	column CodigoUT
+		dataType: string
+		lineageTag: 11997846-36c1-4161-8c79-55d22f8c6ecc
+		summarizeBy: none
+		sourceColumn: CodigoUT
+
+	column UnidadTerritorial
+		dataType: string
+		lineageTag: d3badd52-0102-4f9a-9767-bd0e2c0899e4
+		summarizeBy: none
+		sourceColumn: UnidadTerritorial
+
+	column CodigoSubTipoProyecto
+		dataType: string
+		lineageTag: c047d83e-232b-43d1-8402-99ea396bfebd
+		summarizeBy: none
+		sourceColumn: CodigoSubTipoProyecto
+
+	column SubTipoProyecto
+		dataType: string
+		lineageTag: a799dd11-4ca2-4720-a7b0-0dd8482f7476
+		summarizeBy: none
+		sourceColumn: SubTipoProyecto
+
+	column AliasSubTipoProyecto
+		dataType: string
+		lineageTag: 38b4ff62-6756-4e67-aa36-1368420974e9
+		summarizeBy: none
+		sourceColumn: AliasSubTipoProyecto
+
+	column ResumenEtapa
+		dataType: string
+		lineageTag: 566f167d-59df-4662-8196-43344175fc67
+		summarizeBy: none
+		sourceColumn: ResumenEtapa
+
+	column FechaInicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 88d44a00-69fd-4eeb-b5ee-6227f669029a
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+		variation Variación
+			isDefault
+			relationship: 36e6d0dc-5c65-4ab6-a5fd-5e310e570136
+			defaultHierarchy: LocalDateTable_9814f7fa-45a1-4dc6-98dc-1e9e9618fcfc.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaTermino
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bc9288d5-c315-48f9-a065-5420bc08aa6a
+		summarizeBy: none
+		sourceColumn: FechaTermino
+
+		variation Variación
+			isDefault
+			relationship: f0c77f87-f8fe-49f7-b23a-bd56cb128ae9
+			defaultHierarchy: LocalDateTable_89aa45fc-7d97-4e79-8fe0-52c046de3522.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MontoAprobado
+		dataType: double
+		formatString: #,0
+		lineageTag: c3693059-989e-4ba4-b2fe-3795f7c8ee6d
+		summarizeBy: sum
+		sourceColumn: MontoAprobado
+
+	column Hogares
+		dataType: int64
+		formatString: #,0
+		lineageTag: c8739fb2-69d2-47cb-8346-e498d99f4a45
+		summarizeBy: sum
+		sourceColumn: Hogares
+
+	column AnioCorte
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c05b0b0-c4eb-4acc-b8e8-a2d7fefb7dca
+		summarizeBy: sum
+		sourceColumn: AnioCorte
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrimestreCorte
+		dataType: int64
+		formatString: 0
+		lineageTag: 160bb3ea-cd22-4924-9e78-2b817902f9e2
+		summarizeBy: sum
+		sourceColumn: TrimestreCorte
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodoCorte
+		dataType: string
+		lineageTag: df0d93ba-ad9a-4406-bc51-10da83b0a8a2
+		summarizeBy: none
+		sourceColumn: PeriodoCorte
+
+	column FechaCorte
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8082f4ad-624b-4ae1-a3e1-ea84102d6610
+		summarizeBy: none
+		sourceColumn: FechaCorte
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EsUltimoCorte
+		dataType: boolean
+		lineageTag: cb31495c-692b-416e-b6ae-e42a9188a76d
+		summarizeBy: none
+		sourceColumn: EsUltimoCorte
+
+	column NivelCobertura
+		dataType: string
+		lineageTag: 8bfca4f4-6d1c-4510-a9a6-6ddf3d7b7159
+		summarizeBy: none
+		sourceColumn: NivelCobertura
+
+	partition Fact_Proyectos = m
+		mode: import
+		source =
+				let
+				    RutaDataset = "E:\ARCHIVOS DENIS\Maestria Gerencia pública\analisis-de-datos\TAREA10\haku-winay\dataset",
+				    LimpiarTexto = (valor as any) as nullable text =>
+				        if valor = null then null else Text.Upper(Text.Trim(Text.Clean(Text.From(valor)))),
+				    LeerCsv = (contenido as binary) as table =>
+				        let
+				            EsUtf8Bom = try Binary.Range(contenido, 0, 3) = #binary({239, 187, 191}) otherwise false,
+				            CodigoEncoding = if EsUtf8Bom then 65001 else 28591,
+				            Csv = Csv.Document(contenido, [Delimiter = ";", Encoding = CodigoEncoding, QuoteStyle = QuoteStyle.Csv]),
+				            Encabezados = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+				            EncabezadosLimpios = Table.TransformColumnNames(Encabezados, each Text.Trim(Text.Replace(_, Character.FromNumber(65279), "")))
+				        in
+				            EncabezadosLimpios,
+				    Origen = Folder.Files(RutaDataset),
+				    CsvProyectos = Table.SelectRows(Origen, each [Extension] = ".csv" and Text.StartsWith([Name], "DS1-ProysProd")),
+				    ConPeriodo = Table.AddColumn(CsvProyectos, "PeriodoCorte", each Text.BetweenDelimiters([Name], "Culminados_", "_v1"), type text),
+				    ConDatos = Table.AddColumn(ConPeriodo, "Datos", each LeerCsv([Content])),
+				    Expandido = Table.ExpandTableColumn(
+				        ConDatos,
+				        "Datos",
+				        {"N°", "EXPEDIENTE", "NOMBRE_PROY", "CONVENIO", "UBIGEO_TOTAL", "DEPARTAMENTO", "PROVINCIA", "DISTRITO", "CENTRO_POBLADO", "COD_UT", "UNIDAD_TERRITORIAL", "COD_SUB_TIPO_PROY", "SUB_TIPO_PROY", "ALIAS_ SUB_TIPO_PROY", "RESUMEN_ETAPA", "FECHA_INICIO", "FECHA_TERMINO", "MONTO_APROB", "HOGARES"},
+				        {"IDRegistro", "CodigoProyecto", "NombreProyecto", "Convenio", "UbigeoTotal", "Departamento", "Provincia", "Distrito", "CentroPoblado", "CodigoUT", "UnidadTerritorial", "CodigoSubTipoProyecto", "SubTipoProyecto", "AliasSubTipoProyecto", "ResumenEtapa", "FechaInicioTexto", "FechaTerminoTexto", "MontoAprobadoTexto", "HogaresTexto"}
+				    ),
+				    TextoLimpio = Table.TransformColumns(
+				        Expandido,
+				        {
+				            {"CodigoProyecto", each LimpiarTexto(_), type text},
+				            {"NombreProyecto", each LimpiarTexto(_), type text},
+				            {"Convenio", each LimpiarTexto(_), type text},
+				            {"UbigeoTotal", each Text.PadStart(Text.Trim(Text.From(_)), 10, "0"), type text},
+				            {"Departamento", each LimpiarTexto(_), type text},
+				            {"Provincia", each LimpiarTexto(_), type text},
+				            {"Distrito", each LimpiarTexto(_), type text},
+				            {"CentroPoblado", each LimpiarTexto(_), type text},
+				            {"CodigoUT", each LimpiarTexto(_), type text},
+				            {"UnidadTerritorial", each LimpiarTexto(_), type text},
+				            {"CodigoSubTipoProyecto", each LimpiarTexto(_), type text},
+				            {"SubTipoProyecto", each LimpiarTexto(_), type text},
+				            {"AliasSubTipoProyecto", each LimpiarTexto(_), type text},
+				            {"ResumenEtapa", each LimpiarTexto(_), type text},
+				            {"FechaInicioTexto", each Text.Trim(Text.From(_)), type text},
+				            {"FechaTerminoTexto", each Text.Trim(Text.From(_)), type text},
+				            {"MontoAprobadoTexto", each Text.Trim(Text.From(_)), type text},
+				            {"HogaresTexto", each Text.Trim(Text.From(_)), type text}
+				        }
+				    ),
+				    TiposNumericos = Table.TransformColumns(
+				        TextoLimpio,
+				        {
+				            {"MontoAprobadoTexto", each try Number.FromText(Text.Replace(_, ",", ""), "en-US") otherwise null, type number},
+				            {"HogaresTexto", each try Int64.From(Number.FromText(_, "es-PE")) otherwise null, Int64.Type}
+				        }
+				    ),
+				    Renombrados = Table.RenameColumns(TiposNumericos, {{"MontoAprobadoTexto", "MontoAprobado"}, {"HogaresTexto", "Hogares"}}),
+				    ConFechas = Table.TransformColumns(
+				        Renombrados,
+				        {
+				            {"FechaInicioTexto", each try Date.FromText(_, "es-PE") otherwise null, type date},
+				            {"FechaTerminoTexto", each try Date.FromText(_, "es-PE") otherwise null, type date}
+				        }
+				    ),
+				    FechasRenombradas = Table.RenameColumns(ConFechas, {{"FechaInicioTexto", "FechaInicio"}, {"FechaTerminoTexto", "FechaTermino"}}),
+				    ConUbigeoDistrito = Table.AddColumn(FechasRenombradas, "UbigeoDistrito", each Text.Start([UbigeoTotal], 6), type text),
+				    ConAnio = Table.AddColumn(ConUbigeoDistrito, "AnioCorte", each Int64.From(Text.Start([PeriodoCorte], 4)), Int64.Type),
+				    ConTrimestre = Table.AddColumn(ConAnio, "TrimestreCorte", each Int64.From(Text.AfterDelimiter([PeriodoCorte], "T")), Int64.Type),
+				    ConFechaCorte = Table.AddColumn(ConTrimestre, "FechaCorte", each Date.EndOfQuarter(#date([AnioCorte], (([TrimestreCorte] - 1) * 3) + 1, 1)), type date),
+				    UltimoCorte = List.Max(ConFechaCorte[FechaCorte]),
+				    ConFlagUltimo = Table.AddColumn(ConFechaCorte, "EsUltimoCorte", each [FechaCorte] = UltimoCorte, type logical),
+				    ConNivelCobertura = Table.AddColumn(ConFlagUltimo, "NivelCobertura", each if [Hogares] = null then "NO ESPECIFICADO" else if [Hogares] >= 200 then "ALTA" else if [Hogares] >= 100 then "MEDIA" else "BAJA", type text),
+				    ConKey = Table.AddColumn(ConNivelCobertura, "ProyectoSnapshotKey", each [CodigoProyecto] & "|" & [PeriodoCorte] & "|" & [UbigeoTotal], type text),
+				    ColumnasFinales = Table.SelectColumns(
+				        ConKey,
+				        {"ProyectoSnapshotKey", "CodigoProyecto", "Convenio", "NombreProyecto", "UbigeoTotal", "UbigeoDistrito", "Departamento", "Provincia", "Distrito", "CentroPoblado", "CodigoUT", "UnidadTerritorial", "CodigoSubTipoProyecto", "SubTipoProyecto", "AliasSubTipoProyecto", "ResumenEtapa", "FechaInicio", "FechaTermino", "MontoAprobado", "Hogares", "AnioCorte", "TrimestreCorte", "PeriodoCorte", "FechaCorte", "EsUltimoCorte", "NivelCobertura"}
+				    )
+				in
+				    ColumnasFinales
+
+	annotation PBI_ResultType = Table
+

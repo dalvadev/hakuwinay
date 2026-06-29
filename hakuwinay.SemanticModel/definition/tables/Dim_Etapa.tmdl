@@ -1,0 +1,20 @@
+table Dim_Etapa
+	lineageTag: e8b16153-4f6e-4868-b874-955008042b82
+
+	column ResumenEtapa
+		dataType: string
+		lineageTag: 8083c071-617e-457a-8ba1-be814408f6c9
+		summarizeBy: none
+		sourceColumn: ResumenEtapa
+
+	partition Dim_Etapa = m
+		mode: import
+		source =
+				let
+				    Base = Table.SelectColumns(Fact_Proyectos, {"ResumenEtapa"}),
+				    Distintos = Table.Sort(Table.Distinct(Base), {{"ResumenEtapa", Order.Ascending}})
+				in
+				    Distintos
+
+	annotation PBI_ResultType = Table
+

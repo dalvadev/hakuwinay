@@ -1,0 +1,35 @@
+relationship 7e376e4d-3d0e-43d8-b7e0-37362e7833e4
+	fromColumn: Fact_Proyectos.UbigeoDistrito
+	toColumn: Dim_Ubigeo.Ubigeo
+
+relationship f126a719-d45a-4c1c-9822-f88cf968c475
+	fromColumn: Fact_Proyectos.FechaCorte
+	toColumn: Dim_Periodo.FechaCorte
+
+relationship 38cb4fe2-0477-498f-94c2-84f7c4d3db8d
+	fromColumn: Fact_Proyectos.CodigoProyecto
+	toColumn: Dim_Proyecto.CodigoProyecto
+
+relationship 6b84dc15-33b0-4bf2-a9e2-1ea30a5dedf9
+	fromColumn: Fact_Proyectos.ResumenEtapa
+	toColumn: Dim_Etapa.ResumenEtapa
+
+relationship 9f716f22-a933-4ec6-9cc8-3c3840d23bf9
+	fromColumn: Fact_Proyectos.CodigoUT
+	toColumn: Dim_UnidadTerritorial.CodigoUT
+
+relationship 36e6d0dc-5c65-4ab6-a5fd-5e310e570136
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Proyectos.FechaInicio
+	toColumn: LocalDateTable_9814f7fa-45a1-4dc6-98dc-1e9e9618fcfc.Date
+
+relationship f0c77f87-f8fe-49f7-b23a-bd56cb128ae9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Proyectos.FechaTermino
+	toColumn: LocalDateTable_89aa45fc-7d97-4e79-8fe0-52c046de3522.Date
+
+relationship ac7d6bb9-2e88-420e-9f6e-54fef615f04a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Periodo.FechaCorte
+	toColumn: LocalDateTable_d60b364a-5857-4b0d-bc73-bc2d71c9f321.Date
+

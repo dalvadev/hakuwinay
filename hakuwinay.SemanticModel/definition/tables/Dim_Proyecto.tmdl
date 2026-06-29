@@ -1,0 +1,50 @@
+table Dim_Proyecto
+	lineageTag: 9e621062-06c5-49b6-881d-d58603f7077f
+
+	column CodigoProyecto
+		dataType: string
+		lineageTag: 39fbec9a-a084-4dc3-9b71-31e463f54922
+		summarizeBy: none
+		sourceColumn: CodigoProyecto
+
+	column Convenio
+		dataType: string
+		lineageTag: 10fd3262-8f42-4826-98ac-78d769b04029
+		summarizeBy: none
+		sourceColumn: Convenio
+
+	column NombreProyecto
+		dataType: string
+		lineageTag: 5c4e4178-633b-4428-923a-2a5860ff832b
+		summarizeBy: none
+		sourceColumn: NombreProyecto
+
+	column CodigoSubTipoProyecto
+		dataType: string
+		lineageTag: 22c97cb1-0f58-4c13-9690-d95ebd0c74ac
+		summarizeBy: none
+		sourceColumn: CodigoSubTipoProyecto
+
+	column SubTipoProyecto
+		dataType: string
+		lineageTag: e1a84100-80ae-4b35-8bb8-d4f6f4a974d8
+		summarizeBy: none
+		sourceColumn: SubTipoProyecto
+
+	column AliasSubTipoProyecto
+		dataType: string
+		lineageTag: 08365416-bdab-4bfa-b501-e0e702d9cc6c
+		summarizeBy: none
+		sourceColumn: AliasSubTipoProyecto
+
+	partition Dim_Proyecto = m
+		mode: import
+		source =
+				let
+				    Base = Table.SelectColumns(Fact_Proyectos, {"CodigoProyecto", "Convenio", "NombreProyecto", "CodigoSubTipoProyecto", "SubTipoProyecto", "AliasSubTipoProyecto"}),
+				    Distintos = Table.Distinct(Base, {"CodigoProyecto"})
+				in
+				    Distintos
+
+	annotation PBI_ResultType = Table
+

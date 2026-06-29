@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "kpi_vuln",
+  "position": {
+    "x": 48.089118580830196,
+    "y": 0,
+    "z": 2000,
+    "height": 70.99510603588908,
+    "width": 180.6199021207178
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Proyectos"
+                    }
+                  },
+                  "Property": "Vulnerabilidad Alimentaria Promedio"
+                }
+              },
+              "queryRef": "Fact_Proyectos.Vulnerabilidad Alimentaria Promedio",
+              "nativeQueryRef": "Vulnerabilidad Alimentaria Promedio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Proyectos"
+                  }
+                },
+                "Property": "Vulnerabilidad Alimentaria Promedio"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {}
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "fb92e24bbcfd1c9f278a",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "76b7a25b04eed985ac9c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Proyectos"
+              }
+            },
+            "Property": "Vulnerabilidad Alimentaria Promedio"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

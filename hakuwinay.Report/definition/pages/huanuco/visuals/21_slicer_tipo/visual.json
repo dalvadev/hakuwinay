@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "slicer_tipo",
+  "position": {
+    "x": 1101.6606851549759,
+    "y": 579.53670473083207,
+    "z": 10000,
+    "height": 58,
+    "width": 150,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Proyecto"
+                    }
+                  },
+                  "Property": "SubTipoProyecto"
+                }
+              },
+              "queryRef": "Dim_Proyecto.SubTipoProyecto",
+              "nativeQueryRef": "SubTipoProyecto",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "908656a5d2ab212d5429",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Proyecto"
+              }
+            },
+            "Property": "SubTipoProyecto"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
